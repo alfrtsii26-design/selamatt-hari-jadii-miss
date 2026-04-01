@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<title>Happy Birthday ❤️</title>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimum-scale=1.0, maximum-scale=1.0">
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+	<link rel="stylesheet" type="text/css" href="stylesheet.css">
+	<link rel="stylesheet" type="text/css" href="loading.css">
+	<link href='http://fonts.googleapis.com/css?family=Signika' rel='stylesheet' type='text/css'>
+    <link href='https://fonts.googleapis.com/css?family=Pacifico' rel='stylesheet' type='text/css'>
+	<link rel="stylesheet/less" href="cake.less">
+	<script src="//cdnjs.cloudflare.com/ajax/libs/less.js/2.1.0/less.min.js"></script>
+
+    <style>
+        /* CSS KHUSUS GALERI OTOMATIS + TULISAN */
+        #gallery_layer {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(207, 151, 128, 0.685);
+            z-index: 999999 !important;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        /* Gaya untuk Tulisan "The beautiful girl's gallery" */
+        .gallery-title {
+            font-family: 'Pacifico', cursive; /* Font sambung romantis */
+            font-size: 45px;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255,255,255,0.7);
+            opacity: 0; /* Awalnya sembunyi */
+            transition: opacity 2s ease-in-out;
+        }
+        
+        .slide-container {
+            width: 90%;
+            max-width: 800px;
+            position: relative;
+        }
+        
+        .mySlides { display: none; text-align: center; }
+        
+        /* Efek Fade Out/In saat ganti foto otomatis */
+        .fade-slide {
+            -webkit-animation-name: fadeSlide;
+            -webkit-animation-duration: 1s;
+            animation-name: fadeSlide;
+            animation-duration: 1s;
+        }
+
+        @-webkit-keyframes fadeSlide {
+            from {opacity: .4} 
+            to {opacity: 1}
+        }
+
+        @keyframes fadeSlide {
+            from {opacity: .4} 
+            to {opacity: 1}
+        }
+        
+        .mySlides img {
+            width: 100%;
+            height: auto;
+            max-height: 75vh; /* Sedikit dikurangi biar muat sama tulisan di atas */
+            border: 8px solid rgb(233, 176, 176);
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(255,255,255,0.3);
+            object-fit: contain;
+        }
+        
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 20px;
+            margin-top: -30px;
+            color: white;
+            font-weight: bold;
+            font-size: 30px;
+            transition: 0.3s ease;
+            user-select: none;
+            background-color: rgba(204, 165, 165, 0.39);
+            border-radius: 50%;
+            text-decoration: none !important;
+            z-index: 100;
+        }
+        .next { right: -70px; }
+        .prev { left: -70px; }
+        
+        @media only screen and (max-width: 767px) {
+            .next { right: 10px; }
+            .prev { left: 10px; }
+            .mySlides img { border: 4px solid white; }
+            .gallery-title { font-size: 30px; }
+        }
+
+        .close-gallery {
+            position: absolute;
+            top: 20px; right: 30px;
+            color: #ff4b2b; font-size: 50px; cursor: pointer;
+            font-weight: bold; z-index: 1000001;
+        }
+    </style>
+</head>
+
+<body>
+	<div class="loading"></div>
+    
+    <audio class="song" id="audio1" loop>
+        <source src="hbd.mp3"></source>
+    </audio>
+
+    <audio id="audio2" loop preload="auto">
+        <source src="lagu-kenangan.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="balloons text-center" id="b1"><h2 style="color:#F2B300;">H</h2></div>
+    <div class="balloons text-center" id="b2"><h2 style="color:#0719D4;">B</h2></div>
+	<div class="balloons text-center" id="b3"><h2 style="color:#D14D39;">D</h2></div>
+	<div class="balloons text-center" id="b4"><h2 style="color:#8FAD00;">M</h2></div>
+	<div class="balloons text-center" id="b5"><h2 style="color:#8377E4;">I</h2></div>
+    <div class="balloons text-center" id="b6"><h2 style="color:#99C96A;">I</h2></div>
+    <div class="balloons text-center" id="b7"><h2 style="color:#20CFB4;">S</h2></div>
+
+    <img src="Balloon-Border.png" width="100%" class="balloon-border">
+
+	<div class="container">
+		<div class="row">
+			<div class="col-md-2 col-xs-2 bulb-holder"><div class="bulb" id="bulb_yellow"></div></div>
+			<div class="col-md-2 col-xs-2 bulb-holder"><div class="bulb" id="bulb_red"></div></div>
+			<div class="col-md-2 col-xs-2 bulb-holder"><div class="bulb" id="bulb_blue"></div></div>
+			<div class="col-md-2 col-xs-2 bulb-holder"><div class="bulb" id="bulb_green"></div></div>
+			<div class="col-md-2 col-xs-2 bulb-holder"><div class="bulb" id="bulb_pink"></div></div>
+			<div class="col-md-2 col-xs-2 bulb-holder"><div class="bulb" id="bulb_orange"></div></div>
+		</div>
+		<div class="row">
+			<div class="col-md-12 text-center">
+				<img src="banner.png" class="bannar">
+			</div>
+		</div>
+		<div class="row cake-cover">
+			<div class="col-md-12 text-center">
+				<div class="cake">
+				  <div class="velas">
+				    <div class="fuego"></div><div class="fuego"></div><div class="fuego"></div><div class="fuego"></div><div class="fuego"></div>
+				  </div>
+				  <div class="cobertura"></div>
+				  <div class="bizcocho"></div>
+				</div>
+			</div>
+		</div>
+
+        <div class="row message">
+			<div class="col-md-12">
+				<p>Rabu 18 Maret...</p>
+				<p>hari itu miss bertambah umur</p>
+				<p>dunia terasa sedikit lebih hangat</p>
+				<p>karena ada miss di dalamnya</p>
+				<p>terimakasih sudah hadir dalam hidupku</p>
+				<p>yang monokrom ini.</p>
+				<p>miss udah jadi bagian terindah di hidup aku </p>
+				<p>yang selalu berhasil</p>
+				<p>membuat hari-hariku terasa lebih hangat.</p>
+				<p>Miss itu sederhana</p>
+				<p>tapi selalu punya cara</p>
+				<p>buat bikin aku jatuh cinta</p>
+				<p>berulang kali.</p>
+				<p>Miss juga adalah rumah</p>
+				<p>tempatku pulang</p>
+				<p>di kala dunia jahat kepadaku.</p>
+				<p>Terimakasih Miss</p>
+				<p>semoga segala yang di inginkan miss</p>
+				<p>perlahan menjadi nyata,</p>
+				<p>segala ambisi miss,</p>
+				<p>kebaikan,</p>
+				<p>ketulusan miss,</p>
+				<p>bisa terbayar dan terwujudkan semua.</p>
+				<p>Dan hari miss</p>
+				<p>tak pernah kehabisan bahagia.</p>
+				<p>Miss, maaf kalau aku belum sempurna</p>
+				<p>tapi aku akan selalu berusaha</p>
+				<p>selalu ada di sisi miss</p>
+				<p>di kala miss suka</p>
+				<p>maupun duka.</p>
+				<p>Dan kalau suatu hari miss lupa</p>
+				<p>betapa berharganya miss,</p>
+				<p>aku bakal jadi orang pertama</p>
+				<p>yang ngingetin itu.</p>
+				<p>Dari hari itu dan sebelumnya</p>
+				<p>hingga sampai saat detik ini</p>
+				<p>aku bersyukur bertemu miss.</p>
+				<p>Dan semoga</p>
+				<p>di hari yang akan datang</p>
+				<p>aku masih jadi bagian</p>
+				<p>dari kebahagian miss.</p>
+				<p>Dan tak henti-hentinya</p>
+				<p>aku selalu berdoa</p>
+				<p>yang terbaik untuk miss.</p>
+				<p>Terakhirr...</p>
+				<p>aku ingin mengucapkan sekali lagi</p>
+				<p>maaf dan selamat ulang tahun</p>
+				<p><strong>Sayang....</strong></p>
+			</div>
+		</div>
+
+		<div class="navbar navbar-fixed-bottom">
+			<div class="row">
+				<div class="col-md-6 text-center col-md-offset-3">
+					<button class="btn btn-primary" id="turn_on">Nyalain lampuu</button>
+					<button class="btn btn-primary" id="play">nyalain lagu</button>
+					<button class="btn btn-primary" id="bannar_coming">mari menghias</button>
+					<button class="btn btn-primary" id="balloons_flying">terbangin balon</button>
+					<button class="btn btn-primary" id="cake_fadein">ini kue paling enak di dunia</button>
+					<button class="btn btn-primary" id="light_candle"> Nyalain lagi lampu</button>
+					<button class="btn btn-primary" id="wish_message">Happy Birthday</button>
+					<button class="btn btn-primary" id="story">Sedikitt pesan</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+    <div id="gallery_layer">
+        <span class="close-gallery" onclick="tutupGaleri()">&times;</span>
+        
+        <div class="gallery-title" id="gallery_text">The beautiful girl's gallery</div>
+        
+        <div class="slide-container">
+            <div class="mySlides"><img src="foto1.jpeg"></div>
+            <div class="mySlides"><img src="foto2.jpeg"></div>
+            <div class="mySlides"><img src="foto3.jpeg"></div>
+            <div class="mySlides"><img src="foto4.jpeg"></div>
+            <div class="mySlides"><img src="foto5.jpeg"></div>
+            <div class="mySlides"><img src="foto6.jpeg"></div>
+            <div class="mySlides"><img src="foto7.jpeg"></div>
+            <div class="mySlides"><img src="foto8.jpeg"></div>
+            <div class="mySlides"><img src="foto9.jpeg"></div>
+            <div class="mySlides"><img src="foto10.jpeg"></div>
+            <div class="mySlides"><img src="foto11.jpeg"></div>
+            <div class="mySlides"><img src="foto12.jpeg"></div>
+            <div class="mySlides"><img src="foto13.jpeg"></div>
+            <div class="mySlides"><img src="foto14.jpeg"></div>
+            <div class="mySlides"><img src="foto15.jpeg"></div>
+            <div class="mySlides"><img src="foto16.jpeg"></div>
+            <div class="mySlides"><img src="foto17.jpeg"></div>
+            <div class="mySlides"><img src="foto18.jpeg"></div>
+            <div class="mySlides"><img src="foto19.jpeg"></div>
+            <div class="mySlides"><img src="foto20.jpeg"></div>
+            <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+            <a class="next" onclick="plusSlides(1)">&#10095;</a>
+        </div>
+    </div>
+
+</body>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+<script src="effect.js"></script>
+
+<script>
+    var slideIndex = 0; // Mulai dari 0 untuk auto slideshow
+    var slideTimeout; // Variabel untuk menyimpan timer slideshow
+
+    // Logika Deteksi Teks Selesai
+    $('#story').click(function(){
+        var checkFinished = setInterval(function() {
+            var pesanTerakhir = $('.message p').last();
+            if(pesanTerakhir.is(':visible') && pesanTerakhir.css('opacity') > 0.9) {
+                clearInterval(checkFinished);
+                setTimeout(function(){
+                    bukaGaleriOtomatis();
+                }, 4000); // Jeda 4 detik setelah teks "Sayang...." muncul
+            }
+        }, 500);
+    });
+
+    function bukaGaleriOtomatis() {
+        // Matikan lagu HBD
+        document.getElementById('audio1').pause();
+        
+        // Putar lagu kedua (ganti musik)
+        var audio2 = document.getElementById('audio2');
+        if(audio2) { 
+            audio2.play().catch(function(error) {
+                console.log("Autoplay diblokir browser, musik akan menyala saat interaksi pertama.");
+            }); 
+        }
+
+        // Munculkan Galeri
+        $('#gallery_layer').css('display', 'flex').hide().fadeIn(1500); 
+        
+        // Munculkan tulisan "The beautiful girl's gallery" perlahan
+        setTimeout(function(){
+            $('#gallery_text').css('opacity', '1');
+        }, 1000);
+        
+        // Jalankan Slideshow Otomatis
+        showSlidesAuto();
+        
+        // Sembunyikan konten ulang tahun di belakangnya
+        $('.container, .balloons, .balloon-border').fadeOut(1000);
+    }
+
+    function tutupGaleri() {
+        $('#gallery_layer').fadeOut(1000);
+        $('.container, .balloons, .balloon-border').fadeIn(1000);
+        $('#gallery_text').css('opacity', '0');
+        document.getElementById('audio2').pause();
+        clearTimeout(slideTimeout); // Hentikan timer slideshow otomatis
+    }
+
+    // LOGIKA SLIDESHOW MANUAL (Tombol Panah)
+    function plusSlides(n) {
+        clearTimeout(slideTimeout); // Hentikan auto timer saat user klik manual
+        slideIndex += n;
+        showSlidesManual(slideIndex);
+    }
+
+    function showSlidesManual(n) {
+        var i;
+        var slides = document.getElementsByClassName("mySlides");
+        if (n > slides.length) {slideIndex = 1}
+        if (n < 1) {slideIndex = slides.length}
+        for (i = 0; i < slides.length; i++) {
+            slides[i].style.display = "none";
+        }
+        slides[slideIndex-1].style.display = "block";
+        
+        // Mulai ulang auto slideshow setelah 5 detik tidak ada interaksi manual
+        slideTimeout = setTimeout(showSlidesAuto, 5000); 
+    }
+
+    // LOGIKA SLIDESHOW OTOMATIS
+    function showSlidesAuto() {
+        var i;
+        var slides = document.getElementsByClassName("mySlides");
+        for (i = 0; i < slides.length; i++) {
+            slides[i].style.display = "none";  
+        }
+        slideIndex++;
+        if (slideIndex > slides.length) {slideIndex = 1}    
+        slides[slideIndex-1].style.display = "block";  
+        
+        // Ganti foto setiap 3 detik (3000ms)
+        slideTimeout = setTimeout(showSlidesAuto, 3000); 
+    }
+</script>
+</html>
